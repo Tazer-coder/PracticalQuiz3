@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Solar System - Practical Quiz 3</title>
+  <script src="script/aframe.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+    }
+    .heading {
+      position: fixed;
+      top: 15px;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-family: Arial, sans-serif;
+      z-index: 2;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="heading">
+    <h2>THE SOLAR SYSTEM</h2>
+  </div>
+
+  <a-scene background="color: #020617"
+           renderer="antialias: true">
+
+    <a-assets>
+      <img id="sunTexture" src="texture/2k_sun.jpg">
+      <img id="mercuryTexture" src="texture/2k_mercury.jpg">
+      <img id="venusTexture" src="texture/2k_venus_surface.jpg">
+      <img id="earthTexture" src="texture/2k_earth_daymap.jpg">
+      <img id="marsTexture" src="texture/2k_mars.jpg">
+      <img id="jupiterTexture" src="texture/2k_jupiter.jpg">
+      <img id="saturnTexture" src="texture/2k_saturn.jpg">
+      <img id="uranusTexture" src="texture/2k_uranus.jpg">
+      <img id="neptuneTexture" src="texture/2k_neptune.jpg">
+      <img id="starsTexture" src="texture/2k_stars.jpg">
+    </a-assets>
+
+    <!-- Space background -->
+    <a-sky src="#starsTexture" rotation="0 0 0"></a-sky>
+
+    <!-- Lighting -->
+    <a-entity light="type: ambient; intensity: 0.65"></a-entity>
+    <a-entity light="type: point; intensity: 3; distance: 100"
+              position="0 0 0"></a-entity>
+
+    <!-- Sun -->
+    <a-sphere
+      position="0 0 0"
+      radius="3"
+      src="#sunTexture"
+      material="emissive: #ff8800; emissiveIntensity: 0.5"
+      segments-width="64"
+      segments-height="64">
+    </a-sphere>
+
+    <!-- Orbital paths -->
+    <a-torus position="0 0 0" rotation="90 0 0"
+             radius="6" radius-tubular="0.025"
+             material="color: #526080; opacity: 0.55; transparent: true"></a-torus>
+
+    <a-torus position="0 0 0" rotation="90 0 0"
+             radius="9" radius-tubular="0.025"
+             material="color: #526080; opacity: 0.55; transparent: true"></a-torus>
+
+    <a-torus position="0 0 0" rotation="90 0 0"
+             radius="12" radius-tubular="0.025"
+             material="color: #526080; opacity: 0.55; transparent: true"></a-torus>
+
+    <a-torus position="0 0 0" rotation="90 0 0"
+             radius="15" radius-tubular="0.025"
+             material="color: #526080; opacity: 0.55; transparent: true"></a-torus>
+
+    <a-torus position="0 0 0" rotation="90 0 0"
+             radius="19" radius-tubular="0.025"
+             material="color: #526080; opacity: 0.55; transparent: true"></a-torus>
+
+    <a-torus position="0 0 0" rotation="90 0 0"
+             radius="24" radius-tubular="0.025"
+             material="color: #526080; opacity: 0.55; transparent: true"></a-torus>
+
+    <a-torus position="0 0 0" rotation="90 0 0"
+             radius="29" radius-tubular="0.025"
+             material="color: #526080; opacity: 0.55; transparent: true"></a-torus>
+
+    <a-torus position="0 0 0" rotation="90 0 0"
+             radius="34" radius-tubular="0.025"
+             material="color: #526080; opacity: 0.55; transparent: true"></a-torus>
+
+    <!-- MERCURY -->
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 9000; easing: linear">
+      <a-sphere position="6 0 0" radius="0.55"
+                src="#mercuryTexture"></a-sphere>
+    </a-entity>
+
+    <!-- VENUS -->
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 14000; easing: linear">
+      <a-sphere position="9 0 0" radius="0.85"
+                src="#venusTexture"></a-sphere>
+    </a-entity>
+
+    <!-- EARTH -->
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear">
+      <a-sphere position="12 0 0" radius="0.9"
+                src="#earthTexture"></a-sphere>
+    </a-entity>
+
+    <!-- MARS -->
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 26000; easing: linear">
+      <a-sphere position="15 0 0" radius="0.7"
+                src="#marsTexture"></a-sphere>
+    </a-entity>
+
+    <!-- JUPITER -->
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 35000; easing: linear">
+      <a-sphere position="19 0 0" radius="2"
+                src="#jupiterTexture"></a-sphere>
+    </a-entity>
+
+    <!-- SATURN -->
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 44000; easing: linear">
+      <a-sphere position="24 0 0" radius="1.65"
+                src="#saturnTexture"></a-sphere>
+      <a-torus position="24 0 0" rotation="90 0 0"
+               radius="2.4" radius-tubular="0.22"
+               material="color: #d9b77b"></a-torus>
+    </a-entity>
+
+    <!-- URANUS -->
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 54000; easing: linear">
+      <a-sphere position="29 0 0" radius="1.2"
+                src="#uranusTexture"></a-sphere>
+    </a-entity>
+
+    <!-- NEPTUNE -->
+    <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 65000; easing: linear">
+      <a-sphere position="34 0 0" radius="1.15"
+                src="#neptuneTexture"></a-sphere>
+    </a-entity>
+
+    <!-- Camera -->
+    <a-camera position="0 70 0"
+              rotation="-90 0 0"
+              look-controls="enabled: false"
+              wasd-controls="enabled: false"
+              camera="far: 200; fov: 55">
+    </a-camera>
+
+  </a-scene>
+</body>
+</html>
